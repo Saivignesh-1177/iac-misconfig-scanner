@@ -1,12 +1,10 @@
-# iacscan: IaC Misconfiguration Scanner
+<p align="center">
+  <img src="docs/header.png" width="100%" alt="iac-misconfig-scanner: Catches cloud misconfigurations in a Terraform plan before apply, mapped to CIS, NIST and ATT&CK. 17 → 0 findings, vulnerable → hardened; 58 tests; 0 dependencies">
+</p>
 
-**Catch public buckets, open SSH/RDP, admin IAM policies and weakened audit logs in a Terraform plan before `apply`, with each finding mapped to CIS, NIST 800-53 and ATT&CK.**
+**`iacscan` catches public buckets, open SSH/RDP, admin IAM policies and weakened audit logs in a Terraform plan before `apply`, with each finding mapped to CIS, NIST 800-53 and ATT&CK.** 13 rules, 17 findings on the vulnerable example and 0 on the hardened one, 58 tests, no dependencies.
 
-[![ci](https://github.com/Saivignesh-1177/iac-misconfig-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/iac-misconfig-scanner/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/Saivignesh-1177/iac-misconfig-scanner)](https://github.com/Saivignesh-1177/iac-misconfig-scanner/releases)
-[![license](https://img.shields.io/github/license/Saivignesh-1177/iac-misconfig-scanner)](LICENSE)
-![python](https://img.shields.io/badge/python-3.9%2B-blue)
-![dependencies](https://img.shields.io/badge/dependencies-none%20(stdlib)-lightgrey)
+[![CI](https://github.com/Saivignesh-1177/iac-misconfig-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/iac-misconfig-scanner/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Saivignesh-1177/iac-misconfig-scanner)](https://github.com/Saivignesh-1177/iac-misconfig-scanner/releases) [![license](https://img.shields.io/github/license/Saivignesh-1177/iac-misconfig-scanner)](LICENSE)
 
 <p align="center">
   <img src="docs/demo/demo.svg" alt="iacscan scanning a plan from a real terraform plan run: 9 findings on the vulnerable config, 0 on the hardened one" width="100%">
@@ -70,6 +68,7 @@ expire instead of piling up.
 ## How it works
 
 ```mermaid
+%%{init: {'theme':'neutral'}}%%
 flowchart LR
   tf[main.tf] -->|terraform plan + show -json| pj[tfplan.json]
   pj --> load[plan.py: load, walk modules, keep config references]
